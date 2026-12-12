@@ -62,4 +62,30 @@ CREATE TABLE semesters
     CONSTRAINT uq_semesters_term_year UNIQUE (term, academic_year)
 );
 
+CREATE TABLE student_phones
+(
+    student_id   VARCHAR(6)  NOT NULL,
+    phone_number VARCHAR(20) NOT NULL,
+    CONSTRAINT pk_student_phones PRIMARY KEY (student_id, phone_number),
+    CONSTRAINT chk_student_phones_length CHECK (length(trim(phone_number)) BETWEEN 7 AND 20),
+    CONSTRAINT fk_student_phones_student
+        FOREIGN KEY (student_id) REFERENCES students (student_id) ON DELETE CASCADE
+);
+
+CREATE TABLE enrollments
+(
+    student_id  VARCHAR(6)    NOT NULL,
+    course_code VARCHAR(10)   NOT NULL,
+    semester_id SMALLINT      NOT NULL,
+    grade       NUMERIC(5, 2) NOT NULL,
+    CONSTRAINT pk_enrollments PRIMARY KEY (student_id, course_code, semester_id),
+    CONSTRAINT chk_enrollments_grade CHECK (grade BETWEEN 0 AND 100),
+    CONSTRAINT fk_enrollments_student
+        FOREIGN KEY (student_id) REFERENCES students (student_id),
+    CONSTRAINT fk_enrollments_course
+        FOREIGN KEY (course_code) REFERENCES courses (course_code),
+    CONSTRAINT fk_enrollments_semester
+        FOREIGN KEY (semester_id) REFERENCES semesters (semester_id)
+);
+
 COMMIT;
