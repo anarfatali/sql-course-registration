@@ -43,3 +43,26 @@ VALUES ('CS101', 'Introduction to Programming', 5, 'DEPT01', 'INS001'),
        ('ECO220', 'Principles of Finance', 4, 'DEPT03', 'INS004'),
        ('BUS110', 'Principles of Management', 4, 'DEPT04', 'INS005'),
        ('BUS210', 'Business Analytics', 4, 'DEPT04', 'INS006');
+
+INSERT INTO semesters (semester_id, term, academic_year)
+VALUES (1, 'Fall', 2026),
+       (2, 'Spring', 2027);
+
+INSERT INTO student_phones (student_id, phone_number)
+VALUES ('STU001', '050-321-7890'),
+       ('STU001', '055-120-4499'),
+       ('STU002', '070-444-2211'),
+       ('STU003', '051-222-1133'),
+       ('STU003', '077-333-4422'),
+       ('STU004', '055-441-2030'),
+       ('STU005', '050-700-1122'),
+       ('STU006', '070-330-3344'),
+       ('STU007', '055-601-7788'),
+       ('STU008', '050-882-1144'),
+       ('STU009', '070-445-9080'),
+       ('STU010', '051-999-1001'),
+       ('STU011', '055-310-2200'),
+       ('STU012', '070-115-6677'),
+       ('STU013', '050-222-9001'),
+       ('STU014', '077-808-3300'),
+       ('STU015', '055-333-9090');
