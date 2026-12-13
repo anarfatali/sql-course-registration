@@ -23,3 +23,23 @@ VALUES ('STU001', 'Nigar', 'Quliyeva', 'nigar.quliyeva@aztu.edu.az'),
        ('STU013', 'Ayan', 'Mammadli', 'ayan.mammadli@ciu.edu.az'),
        ('STU014', 'Samir', 'Valiyev', 'samir.valiyev@ciu.edu.az'),
        ('STU015', 'Narmin', 'Huseynova', 'narmin.huseynova@ciu.edu.az');
+
+INSERT INTO instructors (instructor_id, first_name, last_name, email, department_id)
+VALUES ('INS001', 'Kamran', 'Aliyev', 'kamran.aliyev@ciu.edu.az', 'DEPT01'),
+       ('INS002', 'Farid', 'Hasanov', 'farid.hasanov@ciu.edu.az', 'DEPT01'),
+       ('INS003', 'Narmin', 'Aliyeva', 'narmin.aliyeva@ciu.edu.az', 'DEPT02'),
+       ('INS004', 'Elvin', 'Sadiqov', 'elvin.sadiqov@ciu.edu.az', 'DEPT03'),
+       ('INS005', 'Leyla', 'Mammadova', 'leyla.mammadova@ciu.edu.az', 'DEPT04'),
+       ('INS006', 'Orkhan', 'Rasulov', 'orkhan.rasulov@ciu.edu.az', 'DEPT04');
+
+INSERT INTO courses (course_code, course_title, credits, department_id, instructor_id)
+VALUES ('CS101', 'Introduction to Programming', 5, 'DEPT01', 'INS001'),
+       ('CS205', 'Database Systems', 5, 'DEPT01', 'INS002'),
+       ('CS220', 'Data Structures', 5, 'DEPT01', 'INS001'),
+       ('CS230', 'Software Engineering', 4, 'DEPT01', 'INS002'),
+       ('MTH120', 'Linear Algebra', 4, 'DEPT02', 'INS003'),
+       ('MTH210', 'Probability and Statistics', 4, 'DEPT02', 'INS003'),
+       ('ECO130', 'Microeconomics', 4, 'DEPT03', 'INS004'),
+       ('ECO220', 'Principles of Finance', 4, 'DEPT03', 'INS004'),
+       ('BUS110', 'Principles of Management', 4, 'DEPT04', 'INS005'),
+       ('BUS210', 'Business Analytics', 4, 'DEPT04', 'INS006');
