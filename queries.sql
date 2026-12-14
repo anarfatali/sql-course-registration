@@ -17,3 +17,25 @@ SELECT student_id, first_name, last_name
 FROM students
 WHERE first_name LIKE 'A%'
 ORDER BY first_name, last_name;
+
+-- Q4: Show each enrollment with the student's name, course title, semester and grade (JOIN).
+SELECT e.student_id,
+       s.first_name || ' ' || s.last_name   AS student_name,
+       c.course_title,
+       sem.term || ' ' || sem.academic_year AS semester,
+       e.grade
+FROM enrollments AS e
+         JOIN students AS s ON s.student_id = e.student_id
+         JOIN courses AS c ON c.course_code = e.course_code
+         JOIN semesters AS sem ON sem.semester_id = e.semester_id
+ORDER BY sem.academic_year, sem.term, student_name, c.course_code;
+
+-- Q5: Show every course with its instructor and department.
+SELECT c.course_code,
+       c.course_title,
+       i.first_name || ' ' || i.last_name AS instructor_name,
+       d.department_name
+FROM courses AS c
+         JOIN instructors AS i ON i.instructor_id = c.instructor_id
+         JOIN departments AS d ON d.department_id = c.department_id
+ORDER BY c.course_code;
