@@ -39,3 +39,23 @@ FROM courses AS c
          JOIN instructors AS i ON i.instructor_id = c.instructor_id
          JOIN departments AS d ON d.department_id = c.department_id
 ORDER BY c.course_code;
+
+-- Q6: Count students in every course, including courses with zero enrollments (LEFT JOIN + GROUP BY).
+SELECT c.course_code,
+       c.course_title,
+       COUNT(e.student_id) AS student_count
+FROM courses AS c
+         LEFT JOIN enrollments AS e ON e.course_code = c.course_code
+GROUP BY c.course_code, c.course_title
+ORDER BY c.course_code;
+
+-- Q7: Show average grade for courses with at least 3 enrollments (HAVING).
+SELECT c.course_code,
+       c.course_title,
+       COUNT(e.student_id)    AS enrollment_count,
+       ROUND(AVG(e.grade), 2) AS average_grade
+FROM courses AS c
+         JOIN enrollments AS e ON e.course_code = c.course_code
+GROUP BY c.course_code, c.course_title
+HAVING COUNT(e.student_id) >= 3
+ORDER BY average_grade DESC;
