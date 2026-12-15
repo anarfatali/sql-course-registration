@@ -103,3 +103,32 @@ FROM students AS s
          LEFT JOIN courses AS c ON c.course_code = e.course_code
 GROUP BY s.student_id, s.first_name, s.last_name
 ORDER BY total_credits DESC, student_name;
+
+-- Q11: UPDATE: correct STU004's CS101 grade in Fall 2026 from 68 to 74.
+BEGIN;
+UPDATE enrollments
+SET grade = 74
+WHERE student_id = 'STU004'
+  AND course_code = 'CS101'
+  AND semester_id = (SELECT semester_id
+                     FROM semesters
+                     WHERE term = 'Fall'
+                       AND academic_year = 2026);
+SELECT *
+FROM enrollments
+WHERE student_id = 'STU004'
+  AND course_code = 'CS101';
+ROLLBACK;
+
+-- Q12: DELETE: remove STU014's ECO130 enrollment in Spring 2027.
+BEGIN;
+DELETE
+FROM enrollments
+WHERE student_id = 'STU014'
+  AND course_code = 'ECO130'
+  AND semester_id = (SELECT semester_id
+                     FROM semesters
+                     WHERE term = 'Spring'
+                       AND academic_year = 2027)
+RETURNING *;
+ROLLBACK;
