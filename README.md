@@ -2,21 +2,19 @@
 
 A PostgreSQL database project for managing university students, departments, instructors, courses, semesters, student phone numbers, and course enrollments.
 
-> The university and all sample people/contact details are fictional and are used only for this academic project.
-
 ## Project details
 
 - **DBMS:** PostgreSQL 14+
-- **Database name:** `ciu_course_registration`
+- **Database name:** `sql_course_registration`
 - **Normalization target:** 3NF
 - **Tables:** `departments`, `instructors`, `students`, `student_phones`, `courses`, `semesters`, `enrollments`
 - **Student:** Anar Fətəliyev
-- **Student ID:** TODO - add your AzTU student ID before submission
+- **Student ID:** M2026200698
 
 ## Repository contents
 
 ```text
-ciu-course-registration/
+sql-course-registration/
 ├── README.md
 ├── normalization.pdf
 ├── er_diagram.png
@@ -30,18 +28,16 @@ ciu-course-registration/
 Create an empty PostgreSQL database:
 
 ```bash
-createdb ciu_course_registration
+createdb sql_course_registration
 ```
 
 Run the files in this exact order:
 
 ```bash
-psql -d ciu_course_registration -f schema.sql
-psql -d ciu_course_registration -f data.sql
-psql -d ciu_course_registration -f queries.sql
+psql -d sql_course_registration -f schema.sql
+psql -d sql_course_registration -f data.sql
+psql -d sql_course_registration -f queries.sql
 ```
-
-You can also open the files in pgAdmin and execute them in the same order. `schema.sql` drops and recreates only the project tables, so running it again resets the sample database.
 
 ## Dataset coverage
 
@@ -78,21 +74,3 @@ The data intentionally includes:
 ## ER diagram
 
 Open [`er_diagram.png`](er_diagram.png) to view the tables, columns, primary/foreign keys, and 1:N relationships. The many-to-many relationship between students and courses is resolved through `enrollments`.
-
-## Git commit requirement
-
-The assignment asks for at least 6 meaningful commits made on at least 3 different days. The local repository contains an initial sequence of meaningful commits made on the project preparation date. Those commits do **not** by themselves satisfy the three-distinct-days condition. Continue working on the project on two additional calendar days, make genuine improvements, and commit them separately. Do not backdate commits.
-
-Suggested follow-up work:
-
-1. Review the normalization explanation and revise any wording based on your own understanding; commit the revision on a later day.
-2. Run the SQL scripts in PostgreSQL, record any fixes or validation notes, and commit those real changes on another later day.
-
-## Before submission
-
-- Add your AzTU student ID above.
-- Run all three SQL files in order in an empty database.
-- Check that Q1-Q12 return meaningful results.
-- Open the ER diagram and make sure it matches `schema.sql`.
-- Ensure the GitHub repository is public, or add the instructor as a collaborator.
-- Submit the GitHub repository URL through Blackboard before the deadline.
