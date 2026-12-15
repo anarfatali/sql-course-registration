@@ -59,3 +59,47 @@ FROM courses AS c
 GROUP BY c.course_code, c.course_title
 HAVING COUNT(e.student_id) >= 3
 ORDER BY average_grade DESC;
+
+-- Q8: Find students taking more than 3 courses in Fall 2026.
+SELECT s.student_id,
+       s.first_name || ' ' || s.last_name AS student_name,
+       COUNT(e.course_code)               AS course_count
+FROM students AS s
+         JOIN enrollments AS e ON e.student_id = s.student_id
+         JOIN semesters AS sem ON sem.semester_id = e.semester_id
+WHERE sem.term = 'Fall'
+  AND sem.academic_year = 2026
+GROUP BY s.student_id, s.first_name, s.last_name
+HAVING COUNT(e.course_code) > 3
+ORDER BY course_count DESC, student_name;
+
+-- Q9: Find students whose average grade is above the overall average grade (subquery / CTE).
+WITH student_averages AS (SELECT student_id, AVG(grade) AS average_grade
+                          FROM enrollments
+                          GROUP BY student_id),
+     overall_average AS (SELECT AVG(grade) AS average_grade
+                         FROM enrollments)
+SELECT s.student_id,
+       s.first_name || ' ' || s.last_name AS student_name,
+       ROUND(sa.average_grade, 2)         AS student_average,
+       ROUND(oa.average_grade, 2)         AS overall_average
+FROM student_averages AS sa
+         JOIN students AS s ON s.student_id = sa.student_id
+         CROSS JOIN overall_average AS oa
+WHERE sa.average_grade > oa.average_grade
+ORDER BY student_average DESC;
+
+-- Q10: Show each student's total credits in Fall 2026, highest first (students with no courses show 0).
+SELECT s.student_id,
+       s.first_name || ' ' || s.last_name AS student_name,
+       COALESCE(SUM(c.credits), 0)        AS total_credits
+FROM students AS s
+         LEFT JOIN enrollments AS e
+                   ON e.student_id = s.student_id
+                       AND e.semester_id = (SELECT semester_id
+                                            FROM semesters
+                                            WHERE term = 'Fall'
+                                              AND academic_year = 2026)
+         LEFT JOIN courses AS c ON c.course_code = e.course_code
+GROUP BY s.student_id, s.first_name, s.last_name
+ORDER BY total_credits DESC, student_name;
