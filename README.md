@@ -8,8 +8,8 @@ A PostgreSQL database project for managing university students, departments, ins
 - **Database name:** `sql_course_registration`
 - **Normalization target:** 3NF
 - **Tables:** `departments`, `instructors`, `students`, `student_phones`, `courses`, `semesters`, `enrollments`
-- **Student:** Anar Fətəliyev
-- **Student ID:** M2026200698
+- **Student:** Anar Fətəliyev, Ilafər Əzizli
+- **Student ID:** M2026200698, M2026200696
 
 ## Repository contents
 
@@ -66,10 +66,6 @@ The data intentionally includes:
 - Grades are restricted to 0-100.
 - The composite primary key on `enrollments` prevents duplicate registration of the same student, course, and semester.
 - `semesters` has a unique `(term, academic_year)` pair.
-
-## Query notes
-
-`queries.sql` contains Q1-Q12. Q11 (UPDATE) and Q12 (DELETE) are wrapped in transactions and end with `ROLLBACK` so the original sample dataset remains intact when the entire file is executed. Replace the corresponding `ROLLBACK` with `COMMIT` only when you intentionally want to persist those example changes.
 
 ## ER diagram
 
