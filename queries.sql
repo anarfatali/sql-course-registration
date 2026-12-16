@@ -2,9 +2,11 @@
 -- Run schema.sql, then data.sql, then this file.
 
 -- Q1: List all students in alphabetical order by name (A to Z).
-SELECT student_id, first_name, last_name, email
+SELECT student_id,
+       first_name || ' ' || last_name AS full_name,
+       email
 FROM students
-ORDER BY last_name , first_name;
+ORDER BY full_name;
 
 -- Q2: Show all courses with 4 or more credits.
 SELECT course_code, course_title, credits
@@ -12,15 +14,15 @@ FROM courses
 WHERE credits >= 4
 ORDER BY credits DESC, course_code;
 
--- Q3: Find students whose first name starts with the letter A (LIKE).
-SELECT student_id, first_name, last_name
+-- Q3: Find students whose first name starts with the letter A
+SELECT student_id, first_name || ' ' || last_name AS full_name
 FROM students
 WHERE first_name LIKE 'A%'
-ORDER BY first_name, last_name;
+ORDER BY full_name;
 
--- Q4: Show each enrollment with the student's name, course title, semester and grade (JOIN).
+-- Q4: Show each enrollment with the student's name, course title, semester and grade
 SELECT e.student_id,
-       s.first_name || ' ' || s.last_name   AS student_name,
+       s.first_name || ' ' || s.last_name   AS full_name,
        c.course_title,
        sem.term || ' ' || sem.academic_year AS semester,
        e.grade
@@ -28,7 +30,7 @@ FROM enrollments AS e
          JOIN students AS s ON s.student_id = e.student_id
          JOIN courses AS c ON c.course_code = e.course_code
          JOIN semesters AS sem ON sem.semester_id = e.semester_id
-ORDER BY sem.academic_year, sem.term, student_name, c.course_code;
+ORDER BY sem.academic_year, sem.term, full_name, c.course_code;
 
 -- Q5: Show every course with its instructor and department.
 SELECT c.course_code,
@@ -40,7 +42,7 @@ FROM courses AS c
          JOIN departments AS d ON d.department_id = c.department_id
 ORDER BY c.course_code;
 
--- Q6: Count students in every course, including courses with zero enrollments (LEFT JOIN + GROUP BY).
+-- Q6: Count students in every course, including courses with zero enrollments
 SELECT c.course_code,
        c.course_title,
        COUNT(e.student_id) AS student_count
@@ -49,7 +51,7 @@ FROM courses AS c
 GROUP BY c.course_code, c.course_title
 ORDER BY c.course_code;
 
--- Q7: Show average grade for courses with at least 3 enrollments (HAVING).
+-- Q7: Show average grade for courses with at least 3 enrollments
 SELECT c.course_code,
        c.course_title,
        COUNT(e.student_id)    AS enrollment_count,
@@ -63,7 +65,7 @@ ORDER BY average_grade DESC;
 -- Q8: Find students taking more than 3 courses in Fall 2026.
 SELECT s.student_id,
        s.first_name || ' ' || s.last_name AS student_name,
-       COUNT(e.course_code)               AS course_count
+       COUNT(e.course_code)               AS course_taken
 FROM students AS s
          JOIN enrollments AS e ON e.student_id = s.student_id
          JOIN semesters AS sem ON sem.semester_id = e.semester_id
@@ -71,9 +73,9 @@ WHERE sem.term = 'Fall'
   AND sem.academic_year = 2026
 GROUP BY s.student_id, s.first_name, s.last_name
 HAVING COUNT(e.course_code) > 3
-ORDER BY course_count DESC, student_name;
+ORDER BY course_taken DESC, student_name;
 
--- Q9: Find students whose average grade is above the overall average grade (subquery / CTE).
+-- Q9: Find students whose average grade is above the overall average grade
 WITH student_averages AS (SELECT student_id, AVG(grade) AS average_grade
                           FROM enrollments
                           GROUP BY student_id),
