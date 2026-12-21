@@ -8,8 +8,7 @@ A PostgreSQL database project for managing university students, departments, ins
 - **Database name:** `sql_course_registration`
 - **Normalization target:** 3NF
 - **Tables:** `departments`, `instructors`, `students`, `student_phones`, `courses`, `semesters`, `enrollments`
-- **Student:** Anar Fətəliyev, Ilafər Əzizli
-- **Student ID:** M2026200698, M2026200696
+- **Students:** Anar Fətəliyev, Ilafər Əzizli
 
 ## Repository contents
 
