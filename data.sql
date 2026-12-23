@@ -1,4 +1,3 @@
--- Sample data for University Course Registration System
 -- Run after schema.sql.
 
 INSERT INTO departments (department_id, department_name, building_name)
@@ -121,4 +120,21 @@ VALUES ('STU001', 'CS101', 1, 95),
        ('STU008', 'ECO220', 2, 81),
        ('STU010', 'MTH210', 2, 93),
        ('STU013', 'CS101', 2, 90),
-       ('STU014', 'ECO130', 2, 86);
+       ('STU014', 'ECO130', 2, 86),
+       ('STU002', 'CS220', 1, 88),
+       ('STU002', 'MTH120', 1, 85),
+       ('STU003', 'CS101', 1, 91),
+       ('STU005', 'BUS110', 1, 89),
+       ('STU006', 'MTH120', 1, 82),
+       ('STU006', 'ECO220', 1, 87),
+       ('STU008', 'CS101', 1, 84),
+       ('STU008', 'MTH210', 1, 79),
+       ('STU009', 'CS205', 1, 90),
+       ('STU011', 'CS101', 1, 86),
+       ('STU012', 'CS205', 1, 83),
+       ('STU012', 'BUS210', 1, 88),
+       ('STU014', 'CS101', 1, 84),
+       ('STU015', 'CS101', 1, 92),
+       ('STU015', 'CS205', 1, 89),
+       ('STU015', 'MTH120', 1, 85),
+       ('STU015', 'BUS110', 1, 90);
