@@ -1,4 +1,3 @@
--- Required query set for University Course Registration System
 -- Run schema.sql, then data.sql, then this file.
 
 -- Q1: List all students in alphabetical order by name (A to Z).
@@ -30,7 +29,7 @@ FROM enrollments AS e
          JOIN students AS s ON s.student_id = e.student_id
          JOIN courses AS c ON c.course_code = e.course_code
          JOIN semesters AS sem ON sem.semester_id = e.semester_id
-ORDER BY sem.academic_year, sem.term, full_name, c.course_code;
+ORDER BY full_name;
 
 -- Q5: Show every course with its instructor and department.
 SELECT c.course_code,
@@ -49,7 +48,7 @@ SELECT c.course_code,
 FROM courses AS c
          LEFT JOIN enrollments AS e ON e.course_code = c.course_code
 GROUP BY c.course_code, c.course_title
-ORDER BY c.course_code;
+ORDER BY student_count DESC, c.course_code;
 
 -- Q7: Show average grade for courses with at least 3 enrollments
 SELECT c.course_code,
